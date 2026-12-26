@@ -60,6 +60,8 @@
   <KaynMod_Settings_AutoCombatHeader>Auto-combat (drafted / Search and Destroy)</KaynMod_Settings_AutoCombatHeader>
   <KaynMod_Settings_EnableAutoCombat>Enable automatic ability use in combat</KaynMod_Settings_EnableAutoCombat>
   <KaynMod_Settings_EnableAutoCombatDesc>Allows Kayn to automatically use the checked abilities while drafted and chasing or fighting hostiles (works with Search and Destroy and vanilla drafting).</KaynMod_Settings_EnableAutoCombatDesc>
+  <KaynMod_Settings_RequireSearchAndDestroy>Only while "Search and Destroy" is active</KaynMod_Settings_RequireSearchAndDestroy>
+  <KaynMod_Settings_RequireSearchAndDestroyDesc>When Search and Destroy is installed, Kayn will only auto-cast abilities while the "Search and Destroy" toggle is enabled (green check). With the red X nothing is cast automatically.</KaynMod_Settings_RequireSearchAndDestroyDesc>
   <KaynMod_Settings_AutoShadowStep>Auto-use "Shadow Step"</KaynMod_Settings_AutoShadowStep>
   <KaynMod_Settings_AutoShadowStepDesc>Tactically teleports to close the gap to hostile targets (or gain line of sight when carrying a ranged weapon).</KaynMod_Settings_AutoShadowStepDesc>
   <KaynMod_Settings_AutoShadowScythe>Auto-summon "Shadow Scythe"</KaynMod_Settings_AutoShadowScythe>

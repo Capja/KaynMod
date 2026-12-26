@@ -60,6 +60,8 @@
   <KaynMod_Settings_AutoCombatHeader>Auto-combate (reclutado / Buscar y Destruir)</KaynMod_Settings_AutoCombatHeader>
   <KaynMod_Settings_EnableAutoCombat>Activar uso automático de habilidades en combate</KaynMod_Settings_EnableAutoCombat>
   <KaynMod_Settings_EnableAutoCombatDesc>Permite a Kayn usar automáticamente las habilidades seleccionadas mientras esté reclutado y persiguiendo o atacando enemigos (compatible con Search and Destroy y control vanilla).</KaynMod_Settings_EnableAutoCombatDesc>
+  <KaynMod_Settings_RequireSearchAndDestroy>Solo mientras "Buscar y destruir" esté activo</KaynMod_Settings_RequireSearchAndDestroy>
+  <KaynMod_Settings_RequireSearchAndDestroyDesc>Si tienes el mod Search and Destroy instalado, Kayn solo usará habilidades automáticamente cuando el botón "Buscar y destruir" esté activado (marca verde). Con la X roja no lanzará nada automáticamente.</KaynMod_Settings_RequireSearchAndDestroyDesc>
   <KaynMod_Settings_AutoShadowStep>Usar "Paso Sombrío" automáticamente</KaynMod_Settings_AutoShadowStep>
   <KaynMod_Settings_AutoShadowStepDesc>Se teletransporta tácticamente para acortar distancia hacia objetivos enemigos (o conseguir línea de visión si lleva arma a distancia).</KaynMod_Settings_AutoShadowStepDesc>
   <KaynMod_Settings_AutoShadowScythe>Invocar "Guadaña de Sombras" automáticamente</KaynMod_Settings_AutoShadowScythe>

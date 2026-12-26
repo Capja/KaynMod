@@ -20,10 +20,10 @@ namespace KaynMod
         // en OffsetPsyfocusDirectly(), que otorgaba XP psiónica cada 30 ticks y provocaba decenas
         // de mensajes de subida de nivel.
         private static readonly FieldInfo CurrentPsyfocusField =
-            typeof(Pawn_PsychicEntropyTracker).GetField("currentPsyfocus", BindingFlags.Instance | BindingFlags.NonPublic);
+            typeof(Pawn_PsychicEntropyTracker).GetField("currentPsyfocus", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
 
         private static readonly FieldInfo CurrentEntropyField =
-            typeof(Pawn_PsychicEntropyTracker).GetField("currentEntropy", BindingFlags.Instance | BindingFlags.NonPublic);
+            typeof(Pawn_PsychicEntropyTracker).GetField("currentEntropy", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
 
         private bool psylinkGranted;
 

@@ -1,4 +1,7 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -30,6 +33,161 @@ namespace KaynMod
         private const float ScytheTriggerDist = 3.5f;
         private const float RangedMinEnemyClearance = 8.0f;
 
+        // Detección por reflexión de Search and Destroy (original, Unofficial, Continued, Reworked...)
+        private static bool sdSearchDone;
+        private static Type sdStorageType;
+        private static MethodInfo sdGetExtendedDataMethod;
+        private static MemberInfo sdEnabledMember;
+        private static bool isCheckingGizmos;
+
+        public static bool IsSearchAndDestroyActive(Pawn pawn, out bool modDetected)
+        {
+            modDetected = false;
+            if (pawn == null) return false;
+
+            // 1. Intentar leer directamente el estado interno de SearchAndDestroy (sin asignar gizmos)
+            if (TryCheckSearchAndDestroyReflection(pawn, out bool reflectionActive))
+            {
+                modDetected = true;
+                return reflectionActive;
+            }
+
+            // 2. Fallback seguro: leer el botón toggle real ("Buscar y destruir" / "Search and Destroy")
+            if (!isCheckingGizmos)
+            {
+                isCheckingGizmos = true;
+                try
+                {
+                    foreach (Gizmo g in pawn.GetGizmos())
+                    {
+                        if (g is Command_Toggle toggle && !string.IsNullOrEmpty(toggle.defaultLabel))
+                        {
+                            string lbl = toggle.defaultLabel.ToLowerInvariant();
+                            if (lbl.Contains("buscar y destruir") || lbl.Contains("search and destroy"))
+                            {
+                                modDetected = true;
+                                return toggle.isActive != null && toggle.isActive();
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    // Ignorar errores de gizmos de terceros
+                }
+                finally
+                {
+                    isCheckingGizmos = false;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool TryCheckSearchAndDestroyReflection(Pawn pawn, out bool isActive)
+        {
+            isActive = false;
+
+            if (!sdSearchDone)
+            {
+                sdSearchDone = true;
+                try
+                {
+                    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        string asmName = asm.GetName().Name ?? string.Empty;
+                        if (asmName.IndexOf("SearchAndDestroy", StringComparison.OrdinalIgnoreCase) < 0) continue;
+
+                        Type[] types;
+                        try
+                        {
+                            types = asm.GetTypes();
+                        }
+                        catch (ReflectionTypeLoadException ex)
+                        {
+                            types = ex.Types.Where(t => t != null).ToArray();
+                        }
+
+                        foreach (var t in types)
+                        {
+                            if (t == null) continue;
+                            var getExt = t.GetMethod("GetExtendedDataFor", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(Pawn) }, null);
+                            if (getExt != null)
+                            {
+                                sdStorageType = t;
+                                sdGetExtendedDataMethod = getExt;
+                                break;
+                            }
+                        }
+                        if (sdStorageType != null) break;
+                    }
+                }
+                catch
+                {
+                    sdStorageType = null;
+                }
+            }
+
+            if (sdStorageType == null || sdGetExtendedDataMethod == null) return false;
+
+            try
+            {
+                object storage = null;
+
+                if (Find.World != null && typeof(RimWorld.Planet.WorldComponent).IsAssignableFrom(sdStorageType))
+                {
+                    storage = Find.World.GetComponent(sdStorageType);
+                }
+                else if (Current.Game != null && typeof(GameComponent).IsAssignableFrom(sdStorageType))
+                {
+                    storage = Current.Game.GetComponent(sdStorageType);
+                }
+
+                if (storage == null) return false;
+
+                object pawnData = sdGetExtendedDataMethod.Invoke(storage, new object[] { pawn });
+                if (pawnData == null) return false;
+
+                if (sdEnabledMember == null)
+                {
+                    string[] candidateNames = { "SD_enabled", "SD_Enabled", "enabled", "isEnabled", "active", "isActive" };
+                    var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                    foreach (string name in candidateNames)
+                    {
+                        var f = pawnData.GetType().GetField(name, flags);
+                        if (f != null && f.FieldType == typeof(bool))
+                        {
+                            sdEnabledMember = f;
+                            break;
+                        }
+                        var p = pawnData.GetType().GetProperty(name, flags);
+                        if (p != null && p.PropertyType == typeof(bool))
+                        {
+                            sdEnabledMember = p;
+                            break;
+                        }
+                    }
+                }
+
+                if (sdEnabledMember is FieldInfo fi)
+                {
+                    isActive = (bool)fi.GetValue(pawnData);
+                    return true;
+                }
+                if (sdEnabledMember is PropertyInfo pi)
+                {
+                    isActive = (bool)pi.GetValue(pawnData);
+                    return true;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+
+            return false;
+        }
+
         public static void Tick(Pawn pawn, KaynAutoCombatState state)
         {
             var settings = KaynModMain.Settings;
@@ -37,6 +195,13 @@ namespace KaynMod
             if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed || pawn.Map == null) return;
             if (!pawn.Drafted || pawn.InMentalState) return;
             if (pawn.stances?.stunner?.Stunned == true) return;
+
+            // Si "Requerir Buscar y Destruir" está activo y el mod está presente, NO usar habilidades si está desactivado (X roja)
+            if (settings.requireSearchAndDestroy)
+            {
+                bool sdActive = IsSearchAndDestroyActive(pawn, out bool sdDetected);
+                if (sdDetected && !sdActive) return;
+            }
 
             int now = Find.TickManager?.TicksGame ?? 0;
             ThingWithComps primary = pawn.equipment?.Primary;
@@ -172,8 +337,6 @@ namespace KaynMod
 
         private static Pawn FindCombatTarget(Pawn pawn, bool isMeleeMode)
         {
-            // En modo a distancia priorizar al enemigo hostil más cercano (primera línea)
-            // para no intentar flanquear hacia uno de atrás y aterrizar delante de los primeros.
             if (!isMeleeMode)
             {
                 Pawn nearest = FindNearestHostileInRange(pawn, MaxAutoTeleportRange, false);
@@ -291,7 +454,6 @@ namespace KaynMod
                 if (distToTarget < minSafeClearance || distToTarget > maxValidTargetDist) continue;
                 if (!IsSafeTeleportCell(c, map)) continue;
 
-                // Descartar cualquier celda demasiado cerca de OTROS enemigos (primera línea)
                 float nearestEnemy = float.MaxValue;
                 bool unsafeCell = false;
                 for (int i = 0; i < nearbyHostiles.Count; i++)
@@ -308,7 +470,6 @@ namespace KaynMod
 
                 if (!GenSight.LineOfSight(c, target.Position, map, true)) continue;
 
-                // Priorizar estar lejos del enemigo más cercano (sin rodear hacia atrás) y con poco desplazamiento
                 float distToCaster = c.DistanceTo(caster.Position);
                 float score = Mathf.Min(nearestEnemy, 20f) * 2.0f - distToCaster * 0.25f;
                 if (score > bestScore)
