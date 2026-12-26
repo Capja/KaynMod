@@ -42,7 +42,7 @@ namespace KaynMod
                 var badHediffs = new List<Hediff>();
                 foreach (var h in deadPawn.health.hediffSet.hediffs)
                 {
-                    if (h.def == HediffDefOf.ResurrectionSickness || 
+                    if (h.def == HediffDefOf.ResurrectionSickness ||
                         h.def.defName == "ResurrectionPsychosis" ||
                         h is Hediff_Injury)
                     {
@@ -60,13 +60,14 @@ namespace KaynMod
                 GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(deadPawn);
 
                 // 5. Efectos de sombras
-                FleckMaker.ThrowDustPuff(pos.ToVector3Shifted(), map, 3.0f);
-                MoteMaker.ThrowText(pos.ToVector3Shifted(), map, "¡RESUCITADO!", Color.magenta);
-                Messages.Message($"{deadPawn.LabelShort} ha sido arrancado de la muerte por Kayn.", deadPawn, MessageTypeDefOf.PositiveEvent);
+                KaynVFX.SpawnShadowBurst(pos, map, 2.0f, 12, true, KaynVFX.ShadowMagenta);
+                KaynVFX.PlaySound("PsychicPulseGlobal", pos, map);
+                MoteMaker.ThrowText(pos.ToVector3Shifted(), map, "Kayn_Resurrect_Mote".Translate(), Color.magenta);
+                Messages.Message("Kayn_Resurrect_Success".Translate(deadPawn.LabelShort), deadPawn, MessageTypeDefOf.PositiveEvent);
             }
             else
             {
-                Messages.Message($"No se pudo resucitar a {deadPawn.LabelShort}.", MessageTypeDefOf.RejectInput, false);
+                Messages.Message("Kayn_Resurrect_Failed".Translate(deadPawn.LabelShort), MessageTypeDefOf.RejectInput, false);
             }
         }
     }

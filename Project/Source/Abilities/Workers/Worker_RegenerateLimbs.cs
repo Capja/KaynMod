@@ -23,7 +23,7 @@ namespace KaynMod
 
             if (missingParts.Count == 0)
             {
-                Messages.Message($"{p.LabelShort} no tiene ningún miembro perdido que regenerar.", p, MessageTypeDefOf.NeutralEvent);
+                Messages.Message("Kayn_Regen_NoMissing".Translate(p.LabelShort), p, MessageTypeDefOf.NeutralEvent);
                 return;
             }
 
@@ -38,9 +38,10 @@ namespace KaynMod
             PortraitsCache.SetDirty(p);
             GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(p);
 
-            MoteMaker.ThrowText(p.DrawPos, p.Map, "¡Miembros Regenerados!", UnityEngine.Color.green);
-            FleckMaker.ThrowDustPuff(p.Position.ToVector3Shifted(), p.Map, 2.0f);
-            Messages.Message($"{p.LabelShort} ha regenerado {count} parte(s) de su cuerpo.", p, MessageTypeDefOf.PositiveEvent);
+            KaynVFX.SpawnShadowBurst(p.Position, p.Map, 1.5f, 8, true, KaynVFX.ShadowGreen);
+            KaynVFX.PlaySound("PsychicSootheGlobal", p.Position, p.Map);
+            MoteMaker.ThrowText(p.DrawPos, p.Map, "Kayn_Regen_Mote".Translate(), UnityEngine.Color.green);
+            Messages.Message("Kayn_Regen_Message".Translate(p.LabelShort, count), p, MessageTypeDefOf.PositiveEvent);
         }
     }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <Kayn_EssenceCore.label>Shadow Core</Kayn_EssenceCore.label>
+  <Kayn_EssenceCore.description>A pulsing ethereal crystal holding the entirety of Kayn's primordial power. When consumed by a biological being, it transmutes their body with immortality, mastery over shadows, and absolute cellular regeneration. Disintegrates after use.</Kayn_EssenceCore.description>
+  <Kayn_EssenceCore.comps.CompUsable.useLabel>Awaken Kayn's Essence</Kayn_EssenceCore.comps.CompUsable.useLabel>
+
+</LanguageData>

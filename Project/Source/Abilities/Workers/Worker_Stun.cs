@@ -14,6 +14,7 @@ namespace KaynMod
         {
             if (target.Thing is Pawn p)
             {
+                KaynVFX.SpawnRing(p.Position, p.Map, 1.3f, KaynVFX.ShadowPurple);
                 p.TakeDamage(new DamageInfo(DamageDefOf.Stun, 10f, 0, -1, caster));
             }
         }

@@ -32,8 +32,10 @@ namespace KaynMod
                 bloodLoss.Severity = 0.05f;
             }
 
-            MoteMaker.ThrowText(healTarget.DrawPos, healTarget.Map, "Heridas Cerradas", UnityEngine.Color.green);
-            Messages.Message($"{healTarget.LabelShort} ha cerrado todas sus heridas ({injuries.Count} sanadas).", healTarget, MessageTypeDefOf.PositiveEvent);
+            KaynVFX.SpawnMist(healTarget.Position, healTarget.Map, KaynVFX.ShadowGreen, 6, 1.1f);
+            KaynVFX.PlaySound("PsychicSootheGlobal", healTarget.Position, healTarget.Map);
+            MoteMaker.ThrowText(healTarget.DrawPos, healTarget.Map, "Kayn_Heal_Mote".Translate(), UnityEngine.Color.green);
+            Messages.Message("Kayn_Heal_Message".Translate(healTarget.LabelShort, injuries.Count), healTarget, MessageTypeDefOf.PositiveEvent);
         }
     }
 }

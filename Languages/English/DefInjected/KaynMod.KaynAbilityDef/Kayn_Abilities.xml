@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <Kayn_Test_Invisible.label>Phantom Pulse</Kayn_Test_Invisible.label>
+  <Kayn_Test_Invisible.description>Imperceptible effect without light or sound.</Kayn_Test_Invisible.description>
+
+  <Kayn_Test_Flame.label>Remote Spark</Kayn_Test_Flame.label>
+  <Kayn_Test_Flame.description>Ignites a fire from afar.</Kayn_Test_Flame.description>
+
+  <Kayn_Test_TargetPawn.label>Mind Pressure</Kayn_Test_TargetPawn.label>
+  <Kayn_Test_TargetPawn.description>Stuns a pawn from a distance.</Kayn_Test_TargetPawn.description>
+
+  <Kayn_Test_Cataclysm.label>Abyssal Rift</Kayn_Test_Cataclysm.label>
+  <Kayn_Test_Cataclysm.description>Massive explosion.</Kayn_Test_Cataclysm.description>
+
+  <Kayn_Awaken_Other.label>Transfer Essence</Kayn_Awaken_Other.label>
+  <Kayn_Awaken_Other.description>Awakens another bearer.</Kayn_Awaken_Other.description>
+
+  <Kayn_Toggle_Invisibility.label>Veil of Shadows</Kayn_Toggle_Invisibility.label>
+  <Kayn_Toggle_Invisibility.description>Toggleable permanent invisibility.</Kayn_Toggle_Invisibility.description>
+
+  <Kayn_Teleport.label>Shadow Step</Kayn_Teleport.label>
+  <Kayn_Teleport.description>Instant teleportation through walls.</Kayn_Teleport.description>
+
+  <Kayn_Heal_Wounds.label>Shadow Restoration</Kayn_Heal_Wounds.label>
+  <Kayn_Heal_Wounds.description>Closes physical wounds without altering other hediffs.</Kayn_Heal_Wounds.description>
+
+  <Kayn_Regenerate_Limbs.label>Restore Limbs</Kayn_Regenerate_Limbs.label>
+  <Kayn_Regenerate_Limbs.description>Instantly reconstitutes any severed arm, leg, or organ on oneself or an allied colonist. An obvious visual manifestation to any witness.</Kayn_Regenerate_Limbs.description>
+
+  <Kayn_Resurrect.label>Raise from Shadows</Kayn_Resurrect.label>
+  <Kayn_Resurrect.description>Tears a being from death's grasp. If the corpse was missing vital organs or a head, restores them before reviving and removes any psychosis aftereffects.</Kayn_Resurrect.description>
+
+  <Kayn_Summon_Scythe.label>Shadow Scythe</Kayn_Summon_Scythe.label>
+  <Kayn_Summon_Scythe.description>Instantly summons or dismisses Kayn's primordial weapon. Cuts through heavy armor ignoring conventional defenses and dissolves into thin air when not needed.</Kayn_Summon_Scythe.description>
+
+  <Kayn_Slumber_Ability.label>Umbral Slumber</Kayn_Slumber_Ability.label>
+  <Kayn_Slumber_Ability.description>Plunges the mind of a foe or ally into immediate, inescapable sleep. Stops attacks, calms mental breaks, and neutralizes guards without alerting anyone.</Kayn_Slumber_Ability.description>
+
+</LanguageData>

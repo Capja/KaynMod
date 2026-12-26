@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <Kayn_Awakened.label>Kayn's Essence</Kayn_Awakened.label>
+  <Kayn_Awakened.description>Contains Kayn's primordial power. Grants absolute mastery in every physical or intellectual discipline, constant cellular regeneration, and the ability to unleash superhuman strength.</Kayn_Awakened.description>
+  <Kayn_Awakened.stages.0.label>Contained</Kayn_Awakened.stages.0.label>
+  <Kayn_Awakened.stages.1.label>Awakened (+500%)</Kayn_Awakened.stages.1.label>
+  <Kayn_Awakened.stages.2.label>Released (+1000%)</Kayn_Awakened.stages.2.label>
+
+  <Kayn_Invisibility.label>Veil of Shadows</Kayn_Invisibility.label>
+  <Kayn_Invisibility.description>Hides the bearer from the physical and psychological perception of others.</Kayn_Invisibility.description>
+
+  <Kayn_Slumber.label>Umbral Slumber</Kayn_Slumber.label>
+  <Kayn_Slumber.description>A deep shadow-induced trance. Consciousness fades instantly, causing the being to fall peacefully asleep without lasting harm.</Kayn_Slumber.description>
+  <Kayn_Slumber.stages.0.label>in trance</Kayn_Slumber.stages.0.label>
+
+</LanguageData>

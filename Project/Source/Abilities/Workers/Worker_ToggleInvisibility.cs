@@ -25,14 +25,16 @@ namespace KaynMod
             if (current != null)
             {
                 targetPawn.health.RemoveHediff(current);
-                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "Velo Disipado", UnityEngine.Color.gray);
-                Messages.Message($"{targetPawn.LabelShort} vuelve a ser visible.", targetPawn, MessageTypeDefOf.NeutralEvent);
+                KaynVFX.SpawnMist(targetPawn.Position, targetPawn.Map, KaynVFX.ShadowIndigo, 5, 1.0f);
+                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "Kayn_Invis_OffMote".Translate(), UnityEngine.Color.gray);
+                Messages.Message("Kayn_Invis_OffMessage".Translate(targetPawn.LabelShort), targetPawn, MessageTypeDefOf.NeutralEvent);
             }
             else
             {
                 targetPawn.health.AddHediff(invisDef);
-                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "Velo Activado", UnityEngine.Color.cyan);
-                Messages.Message($"{targetPawn.LabelShort} ahora es invisible.", targetPawn, MessageTypeDefOf.PositiveEvent);
+                KaynVFX.SpawnMist(targetPawn.Position, targetPawn.Map, KaynVFX.ShadowCyan, 6, 1.1f);
+                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "Kayn_Invis_OnMote".Translate(), UnityEngine.Color.cyan);
+                Messages.Message("Kayn_Invis_OnMessage".Translate(targetPawn.LabelShort), targetPawn, MessageTypeDefOf.PositiveEvent);
             }
         }
     }

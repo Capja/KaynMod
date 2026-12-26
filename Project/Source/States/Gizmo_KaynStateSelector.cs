@@ -15,8 +15,9 @@ namespace KaynMod
             this.pawn = pawn;
 
             var currentState = GetCurrentState();
-            defaultLabel = $"Esencia: {currentState?.label ?? "Desconocido"}";
-            defaultDesc = $"{currentState?.description}\n\nClic izquierdo: Avanzar estado.\nClic derecho: Elegir directamente.";
+            string stateLabel = currentState?.label ?? "Kayn_State_Unknown".Translate().ToString();
+            defaultLabel = "Kayn_StateGizmo_Label".Translate(stateLabel);
+            defaultDesc = "Kayn_StateGizmo_Desc".Translate(currentState?.description ?? string.Empty);
             defaultIconColor = currentState?.iconColor ?? Color.white;
             icon = currentState?.Icon ?? ContentFinder<Texture2D>.Get("UI/Commands/DesirePower", false);
 

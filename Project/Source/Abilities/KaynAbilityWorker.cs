@@ -15,7 +15,8 @@ namespace KaynMod
 
         public virtual void Apply(KaynAbilityDef def, Pawn caster, LocalTargetInfo target)
         {
-            MoteMaker.ThrowText(target.CenterVector3, caster.Map, "Pulso Sutil", UnityEngine.Color.cyan);
+            KaynVFX.SpawnMist(target.Cell, caster.Map, KaynVFX.ShadowCyan, 3, 0.7f);
+            MoteMaker.ThrowText(target.CenterVector3, caster.Map, "Kayn_Ability_SubtlePulse".Translate(), UnityEngine.Color.cyan);
         }
 
         public virtual void DrawHighlight(KaynAbilityDef def, Pawn caster, LocalTargetInfo target)

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Selector de estado -->
+  <Kayn_State_Unknown>Desconocido</Kayn_State_Unknown>
+  <Kayn_StateGizmo_Label>Esencia: {0}</Kayn_StateGizmo_Label>
+  <Kayn_StateGizmo_Desc>{0}\n\nClic izquierdo: Avanzar estado.\nClic derecho: Elegir directamente.</Kayn_StateGizmo_Desc>
+
+  <!-- Selector de categorías de habilidades -->
+  <Kayn_CategoryGizmo_Label>Poderes: {0}</Kayn_CategoryGizmo_Label>
+  <Kayn_CategoryGizmo_Desc>Agrupa y filtra las habilidades de Kayn ({0} en esta vista).\n\nClic izquierdo: Cambiar categoría.\nClic derecho: Elegir directamente.</Kayn_CategoryGizmo_Desc>
+  <Kayn_Category_Hidden>Ocultos</Kayn_Category_Hidden>
+  <Kayn_Category_Combat>Combate</Kayn_Category_Combat>
+  <Kayn_Category_Stealth>Sigilo</Kayn_Category_Stealth>
+  <Kayn_Category_Support>Soporte</Kayn_Category_Support>
+  <Kayn_Category_All>Todos</Kayn_Category_All>
+
+  <!-- Núcleo de las Sombras -->
+  <Kayn_Core_Mote>¡ESENCIA DESPERTADA!</Kayn_Core_Mote>
+  <Kayn_Core_Message>{0} ha absorbido el Núcleo de Sombras. La Esencia de Kayn despierta en su interior.</Kayn_Core_Message>
+  <Kayn_Core_AlreadyAwakened>Este ser ya posee la Esencia de Kayn.</Kayn_Core_AlreadyAwakened>
+  <Kayn_Core_NoMechanoid>Un mecanoide no puede albergar la Esencia.</Kayn_Core_NoMechanoid>
+
+  <!-- Habilidades -->
+  <Kayn_Ability_SubtlePulse>Pulso Sutil</Kayn_Ability_SubtlePulse>
+
+  <Kayn_Awaken_Mote>¡DESPERTADO!</Kayn_Awaken_Mote>
+  <Kayn_Awaken_Message>{0} ha sido despertado con la Esencia de Kayn.</Kayn_Awaken_Message>
+
+  <Kayn_Heal_Mote>Heridas Cerradas</Kayn_Heal_Mote>
+  <Kayn_Heal_Message>{0} ha cerrado todas sus heridas ({1} sanadas).</Kayn_Heal_Message>
+
+  <Kayn_Regen_NoMissing>{0} no tiene ningún miembro perdido que regenerar.</Kayn_Regen_NoMissing>
+  <Kayn_Regen_Mote>¡Miembros Regenerados!</Kayn_Regen_Mote>
+  <Kayn_Regen_Message>{0} ha regenerado {1} parte(s) de su cuerpo.</Kayn_Regen_Message>
+
+  <Kayn_Resurrect_Mote>¡RESUCITADO!</Kayn_Resurrect_Mote>
+  <Kayn_Resurrect_Success>{0} ha sido arrancado de la muerte por Kayn.</Kayn_Resurrect_Success>
+  <Kayn_Resurrect_Failed>No se pudo resucitar a {0}.</Kayn_Resurrect_Failed>
+
+  <Kayn_Scythe_DismissLabel>Disipar Guadaña</Kayn_Scythe_DismissLabel>
+  <Kayn_Scythe_DismissMote>Guadaña Disipada</Kayn_Scythe_DismissMote>
+  <Kayn_Scythe_Dismissed>{0} disuelve la Guadaña de Sombras y vuelve a estar desarmado.</Kayn_Scythe_Dismissed>
+  <Kayn_Scythe_SummonMote>¡Guadaña de Sombras!</Kayn_Scythe_SummonMote>
+  <Kayn_Scythe_Summoned>{0} ha manifestado su Guadaña de Sombras.</Kayn_Scythe_Summoned>
+
+  <Kayn_Slumber_Message>{0} ha caído en un letargo profundo.</Kayn_Slumber_Message>
+
+  <Kayn_Invis_OffMote>Velo Disipado</Kayn_Invis_OffMote>
+  <Kayn_Invis_OffMessage>{0} vuelve a ser visible.</Kayn_Invis_OffMessage>
+  <Kayn_Invis_OnMote>Velo Activado</Kayn_Invis_OnMote>
+  <Kayn_Invis_OnMessage>{0} ahora es invisible.</Kayn_Invis_OnMessage>
+
+</LanguageData>

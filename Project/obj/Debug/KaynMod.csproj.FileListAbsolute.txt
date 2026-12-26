@@ -25,3 +25,16 @@ C:\Programacion\KaynMod\1.7\Assemblies\KaynMod.dll
 C:\Programacion\KaynMod\1.7\Assemblies\KaynMod.pdb
 C:\Programacion\KaynMod\project\obj\Debug\refint\KaynMod.dll
 C:\Programacion\KaynMod\project\obj\Debug\ref\KaynMod.dll
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.dll
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.pdb
+C:\Users\jose-\Desktop\mod\KaynMod\1.7\Assemblies\KaynMod.deps.json
+C:\Users\jose-\Desktop\mod\KaynMod\1.7\Assemblies\KaynMod.dll
+C:\Users\jose-\Desktop\mod\KaynMod\1.7\Assemblies\KaynMod.pdb
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.csproj.AssemblyReference.cache
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.AssemblyInfoInputs.cache
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.AssemblyInfo.cs
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.csproj.CoreCompileInputs.cache
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.sourcelink.json
+C:\Users\jose-\Desktop\mod\KaynMod\1.6\Assemblies\KaynMod.dll
+C:\Users\jose-\Desktop\mod\KaynMod\1.6\Assemblies\KaynMod.pdb

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <KaynState_Contained.label>Contained</KaynState_Contained.label>
+  <KaynState_Contained.description>Physical power contained (+0%). Kayn blends in as an ordinary human while keeping intellectual mastery and latent regeneration.</KaynState_Contained.description>
+  <KaynState_Contained.moteText>Essence: Contained</KaynState_Contained.moteText>
+
+  <KaynState_Awakened.label>Awakened (+500%)</KaynState_Awakened.label>
+  <KaynState_Awakened.description>Superhuman strength unleashed.\n• +500% Moving, Manipulation, Sight, Consciousness, Hearing, and Work\n• +500 kg carrying capacity and +600% Mining\n• x3 melee damage and 40% incoming damage reduction\n• Thermal comfort from -50°C to +50°C</KaynState_Awakened.description>
+  <KaynState_Awakened.moteText>Essence: Awakened (+500%)</KaynState_Awakened.moteText>
+
+  <KaynState_Released.label>Released (+1000%)</KaynState_Released.label>
+  <KaynState_Released.description>Absolute primordial power.\n• +1000% Moving, Manipulation, Sight, Consciousness, Hearing, and Work\n• +1000 kg carrying capacity and +1000% Mining/Research\n• x10 melee damage and 80% incoming damage reduction\n• Immune to fire, toxic gas, and extreme temperatures (-150°C to +150°C)</KaynState_Released.description>
+  <KaynState_Released.moteText>Essence: RELEASED! (+1000%)</KaynState_Released.moteText>
+
+</LanguageData>

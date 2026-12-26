@@ -15,7 +15,11 @@ namespace KaynMod
         // Propiedades de lanzamiento
         public float range = 15f;
         public bool targetMustBePawn = false;
+        public bool selfCastInstant = false;
         public float explosionRadius = 0f;
+
+        // Categoría para agrupar los gizmos en la barra del colono
+        public string category = "Combat";
 
         // Propiedades sensoriales
         public bool isKaynActionVisible = true;

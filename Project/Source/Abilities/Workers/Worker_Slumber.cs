@@ -45,9 +45,9 @@ namespace KaynMod
                 targetPawn.needs.rest.CurLevel = 1.0f;
             }
 
-            FleckMaker.ThrowDustPuff(targetPawn.Position.ToVector3Shifted(), targetPawn.Map, 1.5f);
+            KaynVFX.SpawnMist(targetPawn.Position, targetPawn.Map, KaynVFX.ShadowCyan, 6, 1.1f);
             MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "Zzz...", Color.cyan);
-            Messages.Message($"{targetPawn.LabelShort} ha caído en un letargo profundo.", targetPawn, MessageTypeDefOf.NeutralEvent);
+            Messages.Message("Kayn_Slumber_Message".Translate(targetPawn.LabelShort), targetPawn, MessageTypeDefOf.NeutralEvent);
         }
     }
 }

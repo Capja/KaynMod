@@ -25,9 +25,10 @@ namespace KaynMod
             if (!user.health.hediffSet.HasHediff(hediffDef))
             {
                 user.health.AddHediff(hediffDef);
-                MoteMaker.ThrowText(user.DrawPos, user.Map, "¡ESENCIA DESPERTADA!", new Color(0.6f, 0.2f, 0.9f));
-                FleckMaker.ThrowDustPuff(user.Position.ToVector3Shifted(), user.Map, 2.5f);
-                Messages.Message($"{user.LabelShort} ha absorbido el Núcleo de Sombras. La Esencia de Kayn despierta en su interior.", user, MessageTypeDefOf.PositiveEvent);
+                MoteMaker.ThrowText(user.DrawPos, user.Map, "Kayn_Core_Mote".Translate(), new Color(0.6f, 0.2f, 0.9f));
+                KaynVFX.SpawnShadowBurst(user.Position, user.Map, 2.0f, 12, true, KaynVFX.ShadowPurple);
+                KaynVFX.PlaySound("PsychicPulseGlobal", user.Position, user.Map);
+                Messages.Message("Kayn_Core_Message".Translate(user.LabelShort), user, MessageTypeDefOf.PositiveEvent);
             }
 
             // Consume y destruye el objeto tras su uso
@@ -40,11 +41,11 @@ namespace KaynMod
             var hediffDef = HediffDef.Named(CompKayn.AwakenedHediffDefName);
             if (p.health?.hediffSet?.HasHediff(hediffDef) == true)
             {
-                return "Este ser ya posee la Esencia de Kayn.";
+                return "Kayn_Core_AlreadyAwakened".Translate();
             }
             if (p.RaceProps.IsMechanoid)
             {
-                return "Un mecanoide no puede albergar la Esencia.";
+                return "Kayn_Core_NoMechanoid".Translate();
             }
             return true;
         }

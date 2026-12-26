@@ -26,9 +26,10 @@ namespace KaynMod
             {
                 p.equipment.DestroyEquipment(currentWeapon);
 
-                FleckMaker.ThrowDustPuff(p.Position.ToVector3Shifted(), p.Map, 2.0f);
-                MoteMaker.ThrowText(p.DrawPos, p.Map, "Guadaña Disipada", Color.gray);
-                Messages.Message($"{p.LabelShort} disuelve la Guadaña de Sombras y vuelve a estar desarmado.", p, MessageTypeDefOf.NeutralEvent);
+                KaynVFX.SpawnShadowBurst(p.Position, p.Map, 1.3f, 8, false, KaynVFX.ShadowIndigo);
+                KaynVFX.PlaySound("EnergyShield_Reset", p.Position, p.Map);
+                MoteMaker.ThrowText(p.DrawPos, p.Map, "Kayn_Scythe_DismissMote".Translate(), Color.gray);
+                Messages.Message("Kayn_Scythe_Dismissed".Translate(p.LabelShort), p, MessageTypeDefOf.NeutralEvent);
                 return;
             }
 
@@ -42,9 +43,10 @@ namespace KaynMod
             ThingWithComps scythe = (ThingWithComps)ThingMaker.MakeThing(scytheDef);
             p.equipment.AddEquipment(scythe);
 
-            FleckMaker.ThrowDustPuff(p.Position.ToVector3Shifted(), p.Map, 2.5f);
-            MoteMaker.ThrowText(p.DrawPos, p.Map, "¡Guadaña de Sombras!", new Color(0.6f, 0.2f, 0.9f));
-            Messages.Message($"{p.LabelShort} ha manifestado su Guadaña de Sombras.", p, MessageTypeDefOf.PositiveEvent);
+            KaynVFX.SpawnShadowBurst(p.Position, p.Map, 1.6f, 10, true, KaynVFX.ShadowPurple);
+            KaynVFX.PlaySound("Psycast_Skip_Exit", p.Position, p.Map, "EnergyShield_Reset");
+            MoteMaker.ThrowText(p.DrawPos, p.Map, "Kayn_Scythe_SummonMote".Translate(), new Color(0.6f, 0.2f, 0.9f));
+            Messages.Message("Kayn_Scythe_Summoned".Translate(p.LabelShort), p, MessageTypeDefOf.PositiveEvent);
         }
     }
 }

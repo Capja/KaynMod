@@ -18,8 +18,10 @@ namespace KaynMod
             if (!targetPawn.health.hediffSet.HasHediff(hediffDef))
             {
                 targetPawn.health.AddHediff(hediffDef);
-                Messages.Message($"{targetPawn.LabelShort} ha sido despertado con la Esencia de Kayn.", targetPawn, MessageTypeDefOf.PositiveEvent);
-                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "¡DESPERTADO!", UnityEngine.Color.magenta);
+                KaynVFX.SpawnShadowBurst(targetPawn.Position, targetPawn.Map, 1.8f, 10, true, KaynVFX.ShadowPurple);
+                KaynVFX.PlaySound("PsychicPulseGlobal", targetPawn.Position, targetPawn.Map);
+                Messages.Message("Kayn_Awaken_Message".Translate(targetPawn.LabelShort), targetPawn, MessageTypeDefOf.PositiveEvent);
+                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "Kayn_Awaken_Mote".Translate(), UnityEngine.Color.magenta);
             }
         }
     }

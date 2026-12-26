@@ -6,10 +6,9 @@
     <label>Guadaña de Sombras</label>
     <description>Una manifestación física del poder de Kayn condensado en una guadaña etérea. Corta carne, blindajes y mecas como si fueran papel, y se disuelve en el aire cuando su portador no la necesita.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath>
+      <texPath>Things/Equipment/WeaponMelee/Kayn_ShadowScythe</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.35</drawSize>
-      <color>(35, 25, 55)</color>
+      <drawSize>1.45</drawSize>
     </graphicData>
     
     <techLevel>Ultra</techLevel>

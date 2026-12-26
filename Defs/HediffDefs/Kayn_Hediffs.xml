@@ -50,15 +50,15 @@
           </li>
           <li>
             <capacity>Sight</capacity>
-            <offset>5.0</offset>        <!-- +200% Vista -->
+            <offset>5.0</offset>        <!-- +500% Vista -->
           </li>
           <li>
             <capacity>Consciousness</capacity>
-            <offset>5.0</offset>        <!-- +100% Consciencia -->
+            <offset>5.0</offset>        <!-- +500% Consciencia -->
           </li>
           <li>
             <capacity>Hearing</capacity>
-            <offset>5.0</offset>        <!-- +100% Oído -->
+            <offset>5.0</offset>        <!-- +500% Oído -->
           </li>
         </capMods>
         <!-- Estadísticas físicas, de trabajo y combate -->
@@ -116,15 +116,15 @@
           </li>
           <li>
             <capacity>Sight</capacity>
-            <offset>10.0</offset>        <!-- +500% Vista -->
+            <offset>10.0</offset>        <!-- +1000% Vista -->
           </li>
           <li>
             <capacity>Consciousness</capacity>
-            <offset>10.0</offset>        <!-- +200% Consciencia (inmune al K.O.) -->
+            <offset>10.0</offset>        <!-- +1000% Consciencia (inmune al K.O.) -->
           </li>
           <li>
             <capacity>Hearing</capacity>
-            <offset>10.0</offset>        <!-- +300% Oído -->
+            <offset>10.0</offset>        <!-- +1000% Oído -->
           </li>
         </capMods>
         <!-- Estadísticas físicas, de trabajo y combate divinas -->
@@ -136,7 +136,7 @@
           <PsychicEntropyRecoveryRate>1000</PsychicEntropyRecoveryRate>
           <PsychicEntropyMax>500</PsychicEntropyMax>
           <PsychicSensitivity>2.0</PsychicSensitivity>
-          <ResearchSpeed>10.0</ResearchSpeed>            <!-- +2000% Investigación instantánea -->
+          <ResearchSpeed>10.0</ResearchSpeed>            <!-- +1000% Investigación instantánea -->
           <MiningSpeed>10.0</MiningSpeed> 
           <WorkSpeedGlobal>10.0</WorkSpeedGlobal>          <!-- +1000% Velocidad de trabajo -->
           <CarryingCapacity>1000</CarryingCapacity>        <!-- +1000 kg de carga -->
@@ -147,12 +147,12 @@
           <ComfyTemperatureMax>150</ComfyTemperatureMax>  <!-- Sobrevive a hornos ardientes -->
         </statOffsets>
         <statFactors>
-          <MeleeDamageFactor>10.0</MeleeDamageFactor>       <!-- x6 daño cuerpo a cuerpo brutal -->
+          <MeleeDamageFactor>10.0</MeleeDamageFactor>       <!-- x10 daño cuerpo a cuerpo brutal -->
           <IncomingDamageFactor>0.2</IncomingDamageFactor> <!-- Reduce el 80% de todo el daño recibido -->
           <StaggerDurationFactor>0</StaggerDurationFactor>        <!-- Jamás se frena por disparos -->
-          <MeleeCooldownFactor>0.2</MeleeCooldownFactor>       <!-- Golpea el doble de rápido CaC -->
-          <AimingDelayFactor>0.1</AimingDelayFactor>           <!-- Apunta 2.5 veces más rápido -->
-          <RangedCooldownFactor>0.2</RangedCooldownFactor>
+          <MeleeCooldownFactor>0.2</MeleeCooldownFactor>       <!-- Golpea 5 veces más rápido CaC -->
+          <AimingDelayFactor>0.1</AimingDelayFactor>           <!-- Apunta 10 veces más rápido -->
+          <RangedCooldownFactor>0.2</RangedCooldownFactor>     <!-- Dispara 5 veces más rápido -->
           <Flammability>0</Flammability>                   <!-- El fuego no puede prenderle -->
         </statFactors>
       </li>

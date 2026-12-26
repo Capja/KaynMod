@@ -6,8 +6,9 @@
     <defName>Kayn_Test_Invisible</defName>
     <label>Pulso Fantasma</label>
     <description>Efecto imperceptible sin luz ni sonido.</description>
+    <category>Stealth</category>
     <range>20</range>
-    <iconPath>UI/Commands/Attack</iconPath>
+    <iconPath>UI/Abilities/PulsoFantasma</iconPath>
     <isKaynActionVisible>false</isKaynActionVisible>
     <hasVisualEffect>false</hasVisualEffect>
     <acousticRadius>0</acousticRadius>
@@ -18,8 +19,9 @@
     <defName>Kayn_Test_Flame</defName>
     <label>Chispa Remota</label>
     <description>Enciende un fuego a distancia.</description>
+    <category>Combat</category>
     <workerClass>KaynMod.Worker_Flame</workerClass>
-    <iconPath>UI/Commands/FireAtWill</iconPath>
+    <iconPath>UI/Abilities/ChispaRemota</iconPath>
     <range>15</range>
     <isKaynActionVisible>false</isKaynActionVisible>
     <hasVisualEffect>true</hasVisualEffect>
@@ -31,8 +33,9 @@
     <defName>Kayn_Test_TargetPawn</defName>
     <label>Presión Mental</label>
     <description>Aturde a un Pawn a distancia.</description>
+    <category>Combat</category>
     <workerClass>KaynMod.Worker_Stun</workerClass>
-    <iconPath>UI/Commands/Attack</iconPath>
+    <iconPath>UI/Abilities/PresionMental</iconPath>
     <range>25</range>
     <targetMustBePawn>true</targetMustBePawn>
     <isKaynActionVisible>true</isKaynActionVisible>
@@ -45,6 +48,7 @@
     <defName>Kayn_Test_Cataclysm</defName>
     <label>Fisura Abisal</label>
     <description>Explosión masiva.</description>
+    <category>Combat</category>
     <workerClass>KaynMod.Worker_Cataclysm</workerClass>
     <iconPath>UI/Abilities/Explosion</iconPath>
     <range>35</range>
@@ -59,6 +63,7 @@
     <defName>Kayn_Awaken_Other</defName>
     <label>Transferir Esencia</label>
     <description>Despierta a otro portador.</description>
+    <category>Support</category>
     <workerClass>KaynMod.Worker_Awaken</workerClass>
     <iconPath>UI/Abilities/EsenciaKayn</iconPath>
     <range>3</range>
@@ -73,6 +78,7 @@
     <defName>Kayn_Toggle_Invisibility</defName>
     <label>Velo de Sombras</label>
     <description>Invisibilidad permanente tipo toggle.</description>
+    <category>Stealth</category>
     <workerClass>KaynMod.Worker_ToggleInvisibility</workerClass>
     <iconPath>UI/Abilities/Invisibilidad</iconPath>
     <range>20</range>
@@ -87,6 +93,7 @@
     <defName>Kayn_Teleport</defName>
     <label>Paso Sombrío</label>
     <description>Teletransporte instantáneo atravesando muros.</description>
+    <category>Stealth</category>
     <workerClass>KaynMod.Worker_Teleport</workerClass>
     <iconPath>UI/Abilities/Teleport</iconPath>
     <range>600</range>
@@ -101,6 +108,7 @@
     <defName>Kayn_Heal_Wounds</defName>
     <label>Restauración Sombría</label>
     <description>Cierra heridas físicas sin tocar otros hediffs.</description>
+    <category>Support</category>
     <workerClass>KaynMod.Worker_HealWounds</workerClass>
     <iconPath>UI/Abilities/Curacion</iconPath>
     <range>200</range>
@@ -115,8 +123,9 @@
     <defName>Kayn_Regenerate_Limbs</defName>
     <label>Restaurar Miembros</label>
     <description>Reconstituye instantáneamente cualquier brazo, pierna u órgano cercenado en uno mismo o en un colono aliado. Es una manifestación visual evidente ante cualquier testigo.</description>
+    <category>Support</category>
     <workerClass>KaynMod.Worker_RegenerateLimbs</workerClass>
-    <iconPath>UI/Abilities/recuperarMienbros</iconPath>
+    <iconPath>UI/Abilities/RecuperarMiembros</iconPath>
     <range>15</range>
     <targetMustBePawn>true</targetMustBePawn>
     <isKaynActionVisible>true</isKaynActionVisible>
@@ -129,6 +138,7 @@
     <defName>Kayn_Resurrect</defName>
     <label>Alzar de las Sombras</label>
     <description>Arranca a un ser de las garras de la muerte. Si el cadáver carecía de órganos vitales o cabeza, los recompone antes de insuflarle vida, eliminando cualquier secuela de psicosis.</description>
+    <category>Support</category>
     <workerClass>KaynMod.Worker_Resurrect</workerClass>
     <iconPath>UI/Commands/DesirePower</iconPath>
     <range>15</range>
@@ -138,15 +148,17 @@
     <acousticRadius>15</acousticRadius> <!-- El desgarro del velo mortal se escucha a 15 casillas -->
   </KaynMod.KaynAbilityDef>
 
-  <!-- 11. Guadaña de Sombras -->
+  <!-- 11. Guadaña de Sombras (activación instantánea sin targeting) -->
   <KaynMod.KaynAbilityDef>
     <defName>Kayn_Summon_Scythe</defName>
     <label>Guadaña de Sombras</label>
     <description>Invoca o disipa instantáneamente el arma primordial de Kayn. Corta blindajes pesados ignorando defensas convencionales y se disuelve en el aire cuando su portador no la necesita.</description>
+    <category>Combat</category>
     <workerClass>KaynMod.Worker_ShadowScythe</workerClass>
-    <iconPath>UI/Commands/Attack</iconPath>
-    <range>1</range>
+    <iconPath>UI/Abilities/GuadanaSombras</iconPath>
+    <range>0</range>
     <targetMustBePawn>true</targetMustBePawn>
+    <selfCastInstant>true</selfCastInstant>
     <isKaynActionVisible>true</isKaynActionVisible>
     <hasVisualEffect>true</hasVisualEffect>
     <acousticRadius>6</acousticRadius>
@@ -157,8 +169,9 @@
     <defName>Kayn_Slumber_Ability</defName>
     <label>Letargo Umbrío</label>
     <description>Sume la mente de un enemigo o aliado en un sueño inmediato e ineludible. Detiene ataques, calma colapsos mentales y neutraliza guardias sin alertar a nadie.</description>
+    <category>Stealth</category>
     <workerClass>KaynMod.Worker_Slumber</workerClass>
-    <iconPath>UI/Commands/Halt</iconPath>
+    <iconPath>UI/Abilities/LetargoUmbrio</iconPath>
     <range>22</range>
     <targetMustBePawn>true</targetMustBePawn>
     <isKaynActionVisible>false</isKaynActionVisible> <!-- Acción silenciosa y sutil -->

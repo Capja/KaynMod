@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- State selector -->
+  <Kayn_State_Unknown>Unknown</Kayn_State_Unknown>
+  <Kayn_StateGizmo_Label>Essence: {0}</Kayn_StateGizmo_Label>
+  <Kayn_StateGizmo_Desc>{0}\n\nLeft-click: Cycle state.\nRight-click: Choose directly.</Kayn_StateGizmo_Desc>
+
+  <!-- Ability category selector -->
+  <Kayn_CategoryGizmo_Label>Powers: {0}</Kayn_CategoryGizmo_Label>
+  <Kayn_CategoryGizmo_Desc>Groups and filters Kayn's abilities ({0} in this view).\n\nLeft-click: Cycle category.\nRight-click: Choose directly.</Kayn_CategoryGizmo_Desc>
+  <Kayn_Category_Hidden>Hidden</Kayn_Category_Hidden>
+  <Kayn_Category_Combat>Combat</Kayn_Category_Combat>
+  <Kayn_Category_Stealth>Stealth</Kayn_Category_Stealth>
+  <Kayn_Category_Support>Support</Kayn_Category_Support>
+  <Kayn_Category_All>All</Kayn_Category_All>
+
+  <!-- Shadow Core -->
+  <Kayn_Core_Mote>ESSENCE AWAKENED!</Kayn_Core_Mote>
+  <Kayn_Core_Message>{0} has absorbed the Shadow Core. Kayn's Essence awakens within.</Kayn_Core_Message>
+  <Kayn_Core_AlreadyAwakened>This being already possesses Kayn's Essence.</Kayn_Core_AlreadyAwakened>
+  <Kayn_Core_NoMechanoid>A mechanoid cannot harbor the Essence.</Kayn_Core_NoMechanoid>
+
+  <!-- Abilities -->
+  <Kayn_Ability_SubtlePulse>Subtle Pulse</Kayn_Ability_SubtlePulse>
+
+  <Kayn_Awaken_Mote>AWAKENED!</Kayn_Awaken_Mote>
+  <Kayn_Awaken_Message>{0} has been awakened with Kayn's Essence.</Kayn_Awaken_Message>
+
+  <Kayn_Heal_Mote>Wounds Closed</Kayn_Heal_Mote>
+  <Kayn_Heal_Message>{0} closed all wounds ({1} healed).</Kayn_Heal_Message>
+
+  <Kayn_Regen_NoMissing>{0} has no missing body parts to regenerate.</Kayn_Regen_NoMissing>
+  <Kayn_Regen_Mote>Limbs Regenerated!</Kayn_Regen_Mote>
+  <Kayn_Regen_Message>{0} regenerated {1} body part(s).</Kayn_Regen_Message>
+
+  <Kayn_Resurrect_Mote>RESURRECTED!</Kayn_Resurrect_Mote>
+  <Kayn_Resurrect_Success>{0} has been torn back from death by Kayn.</Kayn_Resurrect_Success>
+  <Kayn_Resurrect_Failed>Could not resurrect {0}.</Kayn_Resurrect_Failed>
+
+  <Kayn_Scythe_DismissLabel>Dismiss Scythe</Kayn_Scythe_DismissLabel>
+  <Kayn_Scythe_DismissMote>Scythe Dismissed</Kayn_Scythe_DismissMote>
+  <Kayn_Scythe_Dismissed>{0} dissolves the Shadow Scythe and is unarmed once more.</Kayn_Scythe_Dismissed>
+  <Kayn_Scythe_SummonMote>Shadow Scythe!</Kayn_Scythe_SummonMote>
+  <Kayn_Scythe_Summoned>{0} manifested the Shadow Scythe.</Kayn_Scythe_Summoned>
+
+  <Kayn_Slumber_Message>{0} has fallen into a deep slumber.</Kayn_Slumber_Message>
+
+  <Kayn_Invis_OffMote>Veil Dispelled</Kayn_Invis_OffMote>
+  <Kayn_Invis_OffMessage>{0} is visible again.</Kayn_Invis_OffMessage>
+  <Kayn_Invis_OnMote>Veil Activated</Kayn_Invis_OnMote>
+  <Kayn_Invis_OnMessage>{0} is now invisible.</Kayn_Invis_OnMessage>
+
+</LanguageData>

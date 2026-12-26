@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Nube de sombra suave (tinte oscuro/violeta) -->
+  <FleckDef ParentName="FleckBase">
+    <defName>Kayn_ShadowPuff</defName>
+    <graphicData>
+      <texPath>Things/Mote/Kayn_ShadowPuff</texPath>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(0.32, 0.10, 0.52, 0.85)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <growthRate>0.9</growthRate>
+  </FleckDef>
+
+  <!-- Destello arcano brillante (violeta/cian) -->
+  <FleckDef ParentName="FleckBase">
+    <defName>Kayn_ArcaneWisp</defName>
+    <graphicData>
+      <texPath>Things/Mote/Kayn_ShadowPuff</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <color>(0.62, 0.28, 1.0, 0.9)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.40</fadeOutTime>
+    <growthRate>1.3</growthRate>
+  </FleckDef>
+
+  <!-- Anillo expansivo de energía sombría -->
+  <FleckDef ParentName="FleckBase">
+    <defName>Kayn_ShadowRing</defName>
+    <graphicData>
+      <texPath>Things/Mote/Kayn_ShadowRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <color>(0.58, 0.25, 1.0, 0.9)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.06</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <growthRate>4.5</growthRate>
+  </FleckDef>
+
+</Defs>

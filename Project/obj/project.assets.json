@@ -127,7 +127,7 @@
       }
     },
     "net10.0": {
-      "Krafs.Rimworld.Ref/1.7.4985-unstable": {
+      "Krafs.Rimworld.Ref/1.7.5041": {
         "type": "package",
         "compile": {
           "ref/net10.0/Assembly-CSharp.dll": {},
@@ -143,7 +143,6 @@
           "ref/net10.0/Brutal.Core.Package.dll": {},
           "ref/net10.0/Brutal.Core.Strings.dll": {},
           "ref/net10.0/Brutal.FreeType.dll": {},
-          "ref/net10.0/Brutal.Glfw.dll": {},
           "ref/net10.0/Brutal.Gli.dll": {},
           "ref/net10.0/Brutal.Gltf.dll": {},
           "ref/net10.0/Brutal.ImGui.dll": {},
@@ -182,6 +181,7 @@
           "ref/net10.0/OggVorbisEncoder.dll": {},
           "ref/net10.0/PsdSharp.dll": {},
           "ref/net10.0/RimWorld.dll": {},
+          "ref/net10.0/RimWorldWaylith.PrepatcherCompat.dll": {},
           "ref/net10.0/System.Configuration.ConfigurationManager.dll": {},
           "ref/net10.0/System.Diagnostics.EventLog.Messages.dll": {},
           "ref/net10.0/System.Diagnostics.EventLog.dll": {},
@@ -192,8 +192,10 @@
           "ref/net10.0/System.Windows.Extensions.dll": {},
           "ref/net10.0/UnityStubs.dll": {},
           "ref/net10.0/Waylith.AssetBake.dll": {},
+          "ref/net10.0/Waylith.Injection.dll": {},
           "ref/net10.0/Waylith.UnityCompat.dll": {},
           "ref/net10.0/Waylith.VideoDecode.dll": {},
+          "ref/net10.0/Waylith.Windowing.dll": {},
           "ref/net10.0/Waylith.dll": {},
           "ref/net10.0/ZstdSharp.dll": {},
           "ref/net10.0/com.rlabrecque.steamworks.net.dll": {}
@@ -322,17 +324,17 @@
         "ref/net472/netstandard.dll"
       ]
     },
-    "Krafs.Rimworld.Ref/1.7.4985-unstable": {
-      "sha512": "TNXO8HOclZaI6xtxmOGFQBsdxRx1iGS9pfEh1XI22K0lnkiSeUomeJ+hHHZsEF6WLfzVtiiIH5R/zbVynk5V3w==",
+    "Krafs.Rimworld.Ref/1.7.5041": {
+      "sha512": "wrxraP0rUsCfY1Xcm1799Z+1RohkmoTFYYBizXbjjDREKTxC4LVOUwNkuAwZv9wnIaCjYyo2maaY6BQ0X2Cm2g==",
       "type": "package",
-      "path": "krafs.rimworld.ref/1.7.4985-unstable",
+      "path": "krafs.rimworld.ref/1.7.5041",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.md",
         "README.md",
         "icon.png",
-        "krafs.rimworld.ref.1.7.4985-unstable.nupkg.sha512",
+        "krafs.rimworld.ref.1.7.5041.nupkg.sha512",
         "krafs.rimworld.ref.nuspec",
         "ref/net10.0/Assembly-CSharp.dll",
         "ref/net10.0/AssetRipper.TextureDecoder.dll",
@@ -347,7 +349,6 @@
         "ref/net10.0/Brutal.Core.Package.dll",
         "ref/net10.0/Brutal.Core.Strings.dll",
         "ref/net10.0/Brutal.FreeType.dll",
-        "ref/net10.0/Brutal.Glfw.dll",
         "ref/net10.0/Brutal.Gli.dll",
         "ref/net10.0/Brutal.Gltf.dll",
         "ref/net10.0/Brutal.ImGui.dll",
@@ -386,6 +387,7 @@
         "ref/net10.0/OggVorbisEncoder.dll",
         "ref/net10.0/PsdSharp.dll",
         "ref/net10.0/RimWorld.dll",
+        "ref/net10.0/RimWorldWaylith.PrepatcherCompat.dll",
         "ref/net10.0/System.Configuration.ConfigurationManager.dll",
         "ref/net10.0/System.Diagnostics.EventLog.Messages.dll",
         "ref/net10.0/System.Diagnostics.EventLog.dll",
@@ -396,8 +398,10 @@
         "ref/net10.0/System.Windows.Extensions.dll",
         "ref/net10.0/UnityStubs.dll",
         "ref/net10.0/Waylith.AssetBake.dll",
+        "ref/net10.0/Waylith.Injection.dll",
         "ref/net10.0/Waylith.UnityCompat.dll",
         "ref/net10.0/Waylith.VideoDecode.dll",
+        "ref/net10.0/Waylith.Windowing.dll",
         "ref/net10.0/Waylith.dll",
         "ref/net10.0/ZstdSharp.dll",
         "ref/net10.0/com.rlabrecque.steamworks.net.dll"
@@ -810,11 +814,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Programacion\\KaynMod\\Project\\KaynMod.csproj",
+      "projectUniqueName": "C:\\Users\\jose-\\Desktop\\mod\\KaynMod\\Project\\KaynMod.csproj",
       "projectName": "KaynMod",
-      "projectPath": "C:\\Programacion\\KaynMod\\Project\\KaynMod.csproj",
+      "projectPath": "C:\\Users\\jose-\\Desktop\\mod\\KaynMod\\Project\\KaynMod.csproj",
       "packagesPath": "C:\\Users\\jose-\\.nuget\\packages\\",
-      "outputPath": "C:\\Programacion\\KaynMod\\Project\\obj\\",
+      "outputPath": "C:\\Users\\jose-\\Desktop\\mod\\KaynMod\\Project\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "configFilePaths": [

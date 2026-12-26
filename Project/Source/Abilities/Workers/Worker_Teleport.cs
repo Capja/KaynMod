@@ -15,14 +15,16 @@ namespace KaynMod
             IntVec3 origin = caster.Position;
             Map map = caster.Map;
 
-            FleckMaker.ThrowDustPuff(origin.ToVector3Shifted(), map, 2.0f);
+            KaynVFX.SpawnShadowBurst(origin, map, 1.3f, 7, true, KaynVFX.ShadowIndigo);
+            KaynVFX.PlaySound("Psycast_Skip_Entry", origin, map, "EnergyShield_Reset");
 
             caster.Position = target.Cell;
             caster.pather?.StopDead();
             caster.Notify_Teleported(true, true);
             caster.Drawer?.tweener?.ResetTweenedPosToRoot();
 
-            FleckMaker.ThrowDustPuff(target.Cell.ToVector3Shifted(), map, 2.0f);
+            KaynVFX.SpawnShadowBurst(target.Cell, map, 1.3f, 7, true, KaynVFX.ShadowCyan);
+            KaynVFX.PlaySound("Psycast_Skip_Exit", target.Cell, map, "EnergyShield_Reset");
         }
     }
 }

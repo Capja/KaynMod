@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <Kayn_ShadowScythe.label>Shadow Scythe</Kayn_ShadowScythe.label>
+  <Kayn_ShadowScythe.description>A physical manifestation of Kayn's power condensed into an ethereal scythe. Slices through flesh, armor, and mechanoids like paper, and dissolves into thin air when not needed.</Kayn_ShadowScythe.description>
+  <Kayn_ShadowScythe.tools.0.label>shadow edge</Kayn_ShadowScythe.tools.0.label>
+  <Kayn_ShadowScythe.tools.1.label>abyssal slash</Kayn_ShadowScythe.tools.1.label>
+
+</LanguageData>
