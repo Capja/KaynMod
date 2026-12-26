@@ -51,4 +51,26 @@
   <Kayn_Invis_OnMote>Veil Activated</Kayn_Invis_OnMote>
   <Kayn_Invis_OnMessage>{0} is now invisible.</Kayn_Invis_OnMessage>
 
+  <!-- Mod settings -->
+  <KaynMod_Settings_Title>Kayn - Character Prototype</KaynMod_Settings_Title>
+  <KaynMod_Settings_EnableTransferEssence>Show "Transfer Essence" ability</KaynMod_Settings_EnableTransferEssence>
+  <KaynMod_Settings_EnableTransferEssenceDesc>Hidden by default to keep Kayn unique. Enable to allow awakening other beings with this ability.</KaynMod_Settings_EnableTransferEssenceDesc>
+
+  <!-- Auto-combat -->
+  <KaynMod_Settings_AutoCombatHeader>Auto-combat (drafted / Search and Destroy)</KaynMod_Settings_AutoCombatHeader>
+  <KaynMod_Settings_EnableAutoCombat>Enable automatic ability use in combat</KaynMod_Settings_EnableAutoCombat>
+  <KaynMod_Settings_EnableAutoCombatDesc>Allows Kayn to automatically use the checked abilities while drafted and chasing or fighting hostiles (works with Search and Destroy and vanilla drafting).</KaynMod_Settings_EnableAutoCombatDesc>
+  <KaynMod_Settings_AutoShadowStep>Auto-use "Shadow Step"</KaynMod_Settings_AutoShadowStep>
+  <KaynMod_Settings_AutoShadowStepDesc>Tactically teleports to close the gap to hostile targets (or gain line of sight when carrying a ranged weapon).</KaynMod_Settings_AutoShadowStepDesc>
+  <KaynMod_Settings_AutoShadowScythe>Auto-summon "Shadow Scythe"</KaynMod_Settings_AutoShadowScythe>
+  <KaynMod_Settings_AutoShadowScytheDesc>Summons the scythe when entering melee combat only if Kayn has no other weapon equipped (never replaces another melee weapon or drops a ranged weapon).</KaynMod_Settings_AutoShadowScytheDesc>
+  <KaynMod_Settings_AutoStun>Auto-use "Mind Pressure"</KaynMod_Settings_AutoStun>
+  <KaynMod_Settings_AutoStunDesc>Automatically stuns hostile targets in range.</KaynMod_Settings_AutoStunDesc>
+  <KaynMod_Settings_AutoSlumber>Auto-use "Umbral Slumber"</KaynMod_Settings_AutoSlumber>
+  <KaynMod_Settings_AutoSlumberDesc>Automatically puts biological hostiles in range to sleep.</KaynMod_Settings_AutoSlumberDesc>
+  <KaynMod_Settings_AutoFlame>Auto-use "Remote Spark"</KaynMod_Settings_AutoFlame>
+  <KaynMod_Settings_AutoFlameDesc>Ignites fire beneath the targeted enemy.</KaynMod_Settings_AutoFlameDesc>
+  <KaynMod_Settings_AutoCataclysm>Auto-use "Abyssal Rift"</KaynMod_Settings_AutoCataclysm>
+  <KaynMod_Settings_AutoCataclysmDesc>Triggers massive explosions only when no allies or non-hostiles are within the blast radius.</KaynMod_Settings_AutoCataclysmDesc>
+
 </LanguageData>

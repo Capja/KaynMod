@@ -51,4 +51,26 @@
   <Kayn_Invis_OnMote>Velo Activado</Kayn_Invis_OnMote>
   <Kayn_Invis_OnMessage>{0} ahora es invisible.</Kayn_Invis_OnMessage>
 
+  <!-- Configuración del mod -->
+  <KaynMod_Settings_Title>Kayn - Character Prototype</KaynMod_Settings_Title>
+  <KaynMod_Settings_EnableTransferEssence>Mostrar habilidad "Transferir Esencia"</KaynMod_Settings_EnableTransferEssence>
+  <KaynMod_Settings_EnableTransferEssenceDesc>Por defecto permanece oculta para mantener la exclusividad de Kayn. Actívala para poder despertar a otros seres con la habilidad.</KaynMod_Settings_EnableTransferEssenceDesc>
+
+  <!-- Auto-combate -->
+  <KaynMod_Settings_AutoCombatHeader>Auto-combate (reclutado / Buscar y Destruir)</KaynMod_Settings_AutoCombatHeader>
+  <KaynMod_Settings_EnableAutoCombat>Activar uso automático de habilidades en combate</KaynMod_Settings_EnableAutoCombat>
+  <KaynMod_Settings_EnableAutoCombatDesc>Permite a Kayn usar automáticamente las habilidades seleccionadas mientras esté reclutado y persiguiendo o atacando enemigos (compatible con Search and Destroy y control vanilla).</KaynMod_Settings_EnableAutoCombatDesc>
+  <KaynMod_Settings_AutoShadowStep>Usar "Paso Sombrío" automáticamente</KaynMod_Settings_AutoShadowStep>
+  <KaynMod_Settings_AutoShadowStepDesc>Se teletransporta tácticamente para acortar distancia hacia objetivos enemigos (o conseguir línea de visión si lleva arma a distancia).</KaynMod_Settings_AutoShadowStepDesc>
+  <KaynMod_Settings_AutoShadowScythe>Invocar "Guadaña de Sombras" automáticamente</KaynMod_Settings_AutoShadowScythe>
+  <KaynMod_Settings_AutoShadowScytheDesc>Invoca la guadaña al entrar en combate cuerpo a cuerpo solo si Kayn no lleva ninguna otra arma equipada (no reemplaza otras armas cuerpo a cuerpo ni suelta armas a distancia).</KaynMod_Settings_AutoShadowScytheDesc>
+  <KaynMod_Settings_AutoStun>Usar "Presión Mental" automáticamente</KaynMod_Settings_AutoStun>
+  <KaynMod_Settings_AutoStunDesc>Aturde automáticamente a enemigos dentro del alcance.</KaynMod_Settings_AutoStunDesc>
+  <KaynMod_Settings_AutoSlumber>Usar "Letargo Umbrío" automáticamente</KaynMod_Settings_AutoSlumber>
+  <KaynMod_Settings_AutoSlumberDesc>Duerme automáticamente a enemigos biológicos dentro del alcance.</KaynMod_Settings_AutoSlumberDesc>
+  <KaynMod_Settings_AutoFlame>Usar "Chispa Remota" automáticamente</KaynMod_Settings_AutoFlame>
+  <KaynMod_Settings_AutoFlameDesc>Enciende fuego bajo los pies del enemigo objetivo.</KaynMod_Settings_AutoFlameDesc>
+  <KaynMod_Settings_AutoCataclysm>Usar "Fisura Abisal" automáticamente</KaynMod_Settings_AutoCataclysm>
+  <KaynMod_Settings_AutoCataclysmDesc>Lanza explosiones masivas cuando no haya aliados ni seres no hostiles dentro del radio de explosión.</KaynMod_Settings_AutoCataclysmDesc>
+
 </LanguageData>

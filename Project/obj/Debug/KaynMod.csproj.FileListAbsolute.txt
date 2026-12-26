@@ -38,3 +38,5 @@ C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.csproj.CoreCompileI
 C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\KaynMod.sourcelink.json
 C:\Users\jose-\Desktop\mod\KaynMod\1.6\Assemblies\KaynMod.dll
 C:\Users\jose-\Desktop\mod\KaynMod\1.6\Assemblies\KaynMod.pdb
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\refint\KaynMod.dll
+C:\Users\jose-\Desktop\mod\KaynMod\Project\obj\Debug\ref\KaynMod.dll

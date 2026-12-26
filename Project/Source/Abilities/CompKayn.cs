@@ -14,11 +14,23 @@ namespace KaynMod
         private static readonly string[] DefaultCategoryOrder = { "Combat", "Stealth", "Support" };
 
         private string activeCategory = CategoryHidden;
+        private readonly KaynAutoCombatState autoCombatState = new KaynAutoCombatState();
 
         public Pawn Pawn => (Pawn)parent;
         public string ActiveCategory => activeCategory;
 
         public bool IsAwakened => Pawn?.health?.hediffSet?.HasHediff(HediffDef.Named(AwakenedHediffDefName)) == true;
+
+        public override void CompTick()
+        {
+            base.CompTick();
+
+            // Chequeo ultra ligero: solo evalúa cada 15 ticks en peones reclutados y despertados
+            if (parent is Pawn pawn && pawn.Drafted && pawn.IsHashIntervalTick(15) && IsAwakened)
+            {
+                KaynAutoCombat.Tick(pawn, autoCombatState);
+            }
+        }
 
         public void SetCategory(string category)
         {
@@ -28,16 +40,17 @@ namespace KaynMod
         public List<string> GetAvailableCategories()
         {
             var result = new List<string> { CategoryHidden };
+            var enabledDefs = DefDatabase<KaynAbilityDef>.AllDefs.Where(KaynModMain.IsAbilityEnabled).ToList();
 
             foreach (string cat in DefaultCategoryOrder)
             {
-                if (DefDatabase<KaynAbilityDef>.AllDefs.Any(d => d.category == cat))
+                if (enabledDefs.Any(d => d.category == cat))
                 {
                     result.Add(cat);
                 }
             }
 
-            foreach (var def in DefDatabase<KaynAbilityDef>.AllDefs)
+            foreach (var def in enabledDefs)
             {
                 string cat = string.IsNullOrEmpty(def.category) ? "Combat" : def.category;
                 if (!result.Contains(cat))
@@ -61,8 +74,9 @@ namespace KaynMod
         public int GetAbilityCount(string category)
         {
             if (category == CategoryHidden) return 0;
-            if (category == CategoryAll) return DefDatabase<KaynAbilityDef>.AllDefs.Count();
-            return DefDatabase<KaynAbilityDef>.AllDefs.Count(d => (string.IsNullOrEmpty(d.category) ? "Combat" : d.category) == category);
+            var enabledDefs = DefDatabase<KaynAbilityDef>.AllDefs.Where(KaynModMain.IsAbilityEnabled);
+            if (category == CategoryAll) return enabledDefs.Count();
+            return enabledDefs.Count(d => (string.IsNullOrEmpty(d.category) ? "Combat" : d.category) == category);
         }
 
         public static string GetCategoryLabel(string category)
@@ -87,9 +101,10 @@ namespace KaynMod
 
             if (activeCategory == CategoryHidden) yield break;
 
-            // 3. Habilidades filtradas por la categoría seleccionada
+            // 3. Habilidades habilitadas y filtradas por la categoría seleccionada
             foreach (var def in DefDatabase<KaynAbilityDef>.AllDefs)
             {
+                if (!KaynModMain.IsAbilityEnabled(def)) continue;
                 string defCat = string.IsNullOrEmpty(def.category) ? "Combat" : def.category;
                 if (activeCategory == CategoryAll || defCat == activeCategory)
                 {

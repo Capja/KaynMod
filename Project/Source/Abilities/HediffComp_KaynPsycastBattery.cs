@@ -15,6 +15,24 @@ namespace KaynMod
 
     public class HediffComp_KaynPsycastBattery : HediffComp
     {
+        // Campos privados verificados en RimWorld 1.6 y 1.7.
+        // Escribirlos directamente evita disparar el postfix de Harmony de Vanilla Psycasts Expanded
+        // en OffsetPsyfocusDirectly(), que otorgaba XP psiónica cada 30 ticks y provocaba decenas
+        // de mensajes de subida de nivel.
+        private static readonly FieldInfo CurrentPsyfocusField =
+            typeof(Pawn_PsychicEntropyTracker).GetField("currentPsyfocus", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        private static readonly FieldInfo CurrentEntropyField =
+            typeof(Pawn_PsychicEntropyTracker).GetField("currentEntropy", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        private bool psylinkGranted;
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref psylinkGranted, "psylinkGranted", false);
+        }
+
         public override void CompPostMake()
         {
             base.CompPostMake();
@@ -27,20 +45,16 @@ namespace KaynMod
 
             if (Pawn != null && Pawn.IsHashIntervalTick(30))
             {
-                // Solo otorga psylink si el peón no tiene absolutamente ningún nivel (nivel 0)
-                if (ModLister.RoyaltyInstalled && Pawn.GetPsylinkLevel() == 0)
+                // Solo otorga psylink una única vez si aún no se ha concedido
+                if (!psylinkGranted && ModLister.RoyaltyInstalled)
                 {
                     EnsureBasePsylink();
                 }
 
-                // 1. Control de calor neuronal a cero y psicofoco permanente al 100%
-                if (Pawn.psychicEntropy != null)
-                {
-                    Pawn.psychicEntropy.RemoveAllEntropy();
-                    Pawn.psychicEntropy.OffsetPsyfocusDirectly(1.0f);
-                }
+                // 1. Mantener calor neuronal a cero y psicofoco al 100% sin disparar XP de VPE
+                MaintainPsyfocusAndEntropy();
 
-                // 2. Mantener puntos de habilidad en Vanilla Psycasts Expanded (VPE) sin spamear niveles
+                // 2. Mantener puntos disponibles en Vanilla Psycasts Expanded (VPE) sin subir nivel ni spamear mensajes
                 if (Pawn.health?.hediffSet != null)
                 {
                     var vpeHediff = Pawn.health.hediffSet.hediffs
@@ -62,14 +76,47 @@ namespace KaynMod
             }
         }
 
+        private void MaintainPsyfocusAndEntropy()
+        {
+            var tracker = Pawn.psychicEntropy;
+            if (tracker == null) return;
+
+            if (tracker.EntropyValue > 0.01f)
+            {
+                if (CurrentEntropyField != null)
+                {
+                    CurrentEntropyField.SetValue(tracker, 0f);
+                }
+                else
+                {
+                    tracker.RemoveAllEntropy();
+                }
+            }
+
+            if (tracker.CurrentPsyfocus < 0.999f)
+            {
+                if (CurrentPsyfocusField != null)
+                {
+                    CurrentPsyfocusField.SetValue(tracker, 1.0f);
+                }
+                else
+                {
+                    // Fallback seguro: solo envía el delta real si no estuviera ya al 100%
+                    tracker.OffsetPsyfocusDirectly(1.0f - tracker.CurrentPsyfocus);
+                }
+            }
+        }
+
         private void EnsureBasePsylink()
         {
-            // Otorga nivel 6 una sola vez y sin enviar cartas
-            if (ModLister.RoyaltyInstalled && Pawn != null && Pawn.GetPsylinkLevel() < 6)
+            if (psylinkGranted || !ModLister.RoyaltyInstalled || Pawn == null) return;
+
+            int currentLevel = Pawn.GetPsylinkLevel();
+            if (currentLevel < 6)
             {
-                int needed = 6 - Pawn.GetPsylinkLevel();
-                Pawn.ChangePsylinkLevel(needed, false);
+                Pawn.ChangePsylinkLevel(6 - currentLevel, false);
             }
+            psylinkGranted = true;
         }
     }
 }

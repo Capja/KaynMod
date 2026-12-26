@@ -58,12 +58,13 @@
     <acousticRadius>50</acousticRadius>
   </KaynMod.KaynAbilityDef>
 
-  <!-- 5. Transferir Esencia -->
+  <!-- 5. Transferir Esencia (oculta por defecto salvo activación en config del mod) -->
   <KaynMod.KaynAbilityDef>
     <defName>Kayn_Awaken_Other</defName>
     <label>Transferir Esencia</label>
     <description>Despierta a otro portador.</description>
     <category>Support</category>
+    <requiresTransferSetting>true</requiresTransferSetting>
     <workerClass>KaynMod.Worker_Awaken</workerClass>
     <iconPath>UI/Abilities/EsenciaKayn</iconPath>
     <range>3</range>
@@ -140,7 +141,7 @@
     <description>Arranca a un ser de las garras de la muerte. Si el cadáver carecía de órganos vitales o cabeza, los recompone antes de insuflarle vida, eliminando cualquier secuela de psicosis.</description>
     <category>Support</category>
     <workerClass>KaynMod.Worker_Resurrect</workerClass>
-    <iconPath>UI/Commands/DesirePower</iconPath>
+    <iconPath>UI/Abilities/Resurreccion</iconPath>
     <range>15</range>
     <targetMustBePawn>true</targetMustBePawn>
     <isKaynActionVisible>true</isKaynActionVisible>

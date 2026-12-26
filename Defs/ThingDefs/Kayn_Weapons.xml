@@ -8,8 +8,10 @@
     <graphicData>
       <texPath>Things/Equipment/WeaponMelee/Kayn_ShadowScythe</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.45</drawSize>
+      <drawSize>1.25</drawSize>
     </graphicData>
+    <uiIconPath>Things/Equipment/WeaponMelee/Kayn_ShadowScythe_UI</uiIconPath>
+    <uiIconScale>0.95</uiIconScale>
     
     <techLevel>Ultra</techLevel>
     <tradeability>None</tradeability>

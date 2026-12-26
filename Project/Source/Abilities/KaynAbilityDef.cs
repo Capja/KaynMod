@@ -21,6 +21,9 @@ namespace KaynMod
         // Categoría para agrupar los gizmos en la barra del colono
         public string category = "Combat";
 
+        // Si es true, permanece oculta salvo que se active en la configuración del mod
+        public bool requiresTransferSetting = false;
+
         // Propiedades sensoriales
         public bool isKaynActionVisible = true;
         public bool hasVisualEffect = true;
