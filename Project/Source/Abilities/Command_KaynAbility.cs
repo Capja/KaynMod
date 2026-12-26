@@ -25,7 +25,7 @@ namespace KaynMod
                 action = () => KaynTargeting.Begin(caster, def);
             }
 
-            if (def.workerClass == typeof(Worker_ShadowScythe) && caster?.equipment?.Primary?.def?.defName == Worker_ShadowScythe.ScytheDefName)
+            if (def.workerClass == typeof(Worker_ShadowScythe) && Worker_ShadowScythe.HasAnyScytheEquipped(caster))
             {
                 defaultLabel = "Kayn_Scythe_DismissLabel".Translate();
                 defaultIconColor = new Color(0.85f, 0.45f, 1.0f);

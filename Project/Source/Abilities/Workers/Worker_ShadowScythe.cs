@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,9 +9,20 @@ namespace KaynMod
     {
         public const string ScytheDefName = "Kayn_ShadowScythe";
 
+        public static bool HasAnyScytheEquipped(Pawn p)
+        {
+            if (p?.equipment?.AllEquipmentListForReading == null) return false;
+            return p.equipment.AllEquipmentListForReading.Any(eq => eq?.def?.defName == ScytheDefName);
+        }
+
+        public static bool HasAnyScytheInInventory(Pawn p)
+        {
+            if (p?.inventory?.innerContainer == null) return false;
+            return p.inventory.innerContainer.Any(t => t?.def?.defName == ScytheDefName);
+        }
+
         public override bool CanTarget(KaynAbilityDef def, Pawn caster, LocalTargetInfo target)
         {
-            // Solo se puede invocar en uno mismo
             return target.Thing == caster;
         }
 
@@ -19,12 +31,18 @@ namespace KaynMod
             if (!(target.Thing is Pawn p) || p.equipment == null) return;
 
             var scytheDef = ThingDef.Named(ScytheDefName);
-            ThingWithComps currentWeapon = p.equipment.Primary;
 
-            // 1. CASO DISIPAR: Si ya tiene la guadaña en la mano, SE DISUELVE
-            if (currentWeapon != null && currentWeapon.def == scytheDef)
+            // 1. CASO DISIPAR: Buscar y destruir TODAS las guadañas equipadas (evita duplicados por Dual Wield / Simple Sidearms)
+            var existingScythes = p.equipment.AllEquipmentListForReading
+                .Where(eq => eq != null && eq.def == scytheDef)
+                .ToList();
+
+            if (existingScythes.Count > 0)
             {
-                p.equipment.DestroyEquipment(currentWeapon);
+                foreach (var existing in existingScythes)
+                {
+                    p.equipment.DestroyEquipment(existing);
+                }
 
                 KaynVFX.SpawnShadowBurst(p.Position, p.Map, 1.3f, 8, false, KaynVFX.ShadowIndigo);
                 KaynVFX.PlaySound("EnergyShield_Reset", p.Position, p.Map);
@@ -34,12 +52,13 @@ namespace KaynMod
             }
 
             // 2. Si tenía otra arma normal empuñada, la suelta al suelo
+            ThingWithComps currentWeapon = p.equipment.Primary;
             if (currentWeapon != null)
             {
                 p.equipment.TryDropEquipment(currentWeapon, out _, p.Position, false);
             }
 
-            // 3. CASO MANIFESTAR: Crear y equipar la guadaña
+            // 3. CASO MANIFESTAR: Crear y equipar exactamente una guadaña
             ThingWithComps scythe = (ThingWithComps)ThingMaker.MakeThing(scytheDef);
             p.equipment.AddEquipment(scythe);
 

@@ -26,8 +26,9 @@ namespace KaynMod
         private const int CataclysmCooldown = 420;  // 7 s
 
         private const float MaxAutoTeleportRange = 60f;
-        private const float MinMeleeTeleportDist = 5.5f;
+        private const float MinMeleeTeleportDist = 3.0f;
         private const float ScytheTriggerDist = 3.5f;
+        private const float RangedMinEnemyClearance = 8.0f;
 
         public static void Tick(Pawn pawn, KaynAutoCombatState state)
         {
@@ -38,15 +39,18 @@ namespace KaynMod
             if (pawn.stances?.stunner?.Stunned == true) return;
 
             int now = Find.TickManager?.TicksGame ?? 0;
-            Pawn target = FindCombatTarget(pawn);
-            if (target == null) return;
-
-            float dist = pawn.Position.DistanceTo(target.Position);
             ThingWithComps primary = pawn.equipment?.Primary;
             bool isMeleeMode = primary == null || primary.def.IsMeleeWeapon;
 
-            // 1. Guadaña de Sombras: solo si NO tiene ninguna arma equipada (ni otra arma melee ni un arma a distancia)
-            if (settings.autoUseShadowScythe && now >= state.nextScytheTick && primary == null)
+            Pawn target = FindCombatTarget(pawn, isMeleeMode);
+            if (target == null) return;
+
+            float dist = pawn.Position.DistanceTo(target.Position);
+
+            // 1. Guadaña de Sombras: solo si NO tiene ningún arma equipada Y NO lleva ya una guadaña (evita duplicados por otros mods)
+            if (settings.autoUseShadowScythe && now >= state.nextScytheTick && primary == null
+                && !Worker_ShadowScythe.HasAnyScytheEquipped(pawn)
+                && !Worker_ShadowScythe.HasAnyScytheInInventory(pawn))
             {
                 bool inMeleeAction = pawn.CurJobDef == JobDefOf.AttackMelee || dist <= ScytheTriggerDist;
                 if (inMeleeAction)
@@ -78,12 +82,15 @@ namespace KaynMod
                     }
                     else
                     {
-                        // Si lleva arma a distancia, solo se teletransporta si no tiene línea de visión o está fuera de alcance
+                        // En modo a distancia: evita saltar delante de enemigos en primera línea evaluando la distancia a TODOS los hostiles
                         float weaponRange = primary.def.Verbs?.Count > 0 ? primary.def.Verbs[0].range : 20f;
                         bool hasLoS = GenSight.LineOfSight(pawn.Position, target.Position, pawn.Map, true);
-                        if ((!hasLoS || dist > weaponRange * 0.95f) && dist <= Mathf.Min(teleportDef.range, MaxAutoTeleportRange))
+                        float nearestEnemyDist = GetNearestHostileDistance(pawn, pawn.Position);
+                        bool tooCloseToEnemy = nearestEnemyDist < RangedMinEnemyClearance * 0.75f;
+
+                        if ((!hasLoS || dist > weaponRange * 0.95f || tooCloseToEnemy) && dist <= Mathf.Min(teleportDef.range, MaxAutoTeleportRange))
                         {
-                            dest = FindRangedVantageCell(pawn, target, weaponRange);
+                            dest = FindSafeRangedVantageCell(pawn, target, weaponRange);
                         }
                     }
 
@@ -106,7 +113,7 @@ namespace KaynMod
                 }
             }
 
-            // 3. Habilidades ofensivas / de control opcionales (desactivadas por defecto)
+            // 3. Habilidades ofensivas / de control
             if (settings.autoUseCataclysm && now >= state.nextCataclysmTick)
             {
                 var cataclysmDef = DefDatabase<KaynAbilityDef>.GetNamedSilentFail("Kayn_Test_Cataclysm");
@@ -139,11 +146,16 @@ namespace KaynMod
             if (settings.autoUseStun && now >= state.nextStunTick)
             {
                 var stunDef = DefDatabase<KaynAbilityDef>.GetNamedSilentFail("Kayn_Test_TargetPawn");
-                if (stunDef != null && dist <= stunDef.range && target.stances?.stunner?.Stunned != true)
+                if (stunDef != null)
                 {
-                    KaynTargeting.Execute(pawn, stunDef, new LocalTargetInfo(target));
-                    state.nextStunTick = now + StunCooldown;
-                    return;
+                    // Priorizar siempre al enemigo más cercano sin aturdir (el que se acerca primero)
+                    Pawn stunTarget = FindNearestHostileInRange(pawn, stunDef.range, true);
+                    if (stunTarget != null)
+                    {
+                        KaynTargeting.Execute(pawn, stunDef, new LocalTargetInfo(stunTarget));
+                        state.nextStunTick = now + StunCooldown;
+                        return;
+                    }
                 }
             }
 
@@ -158,9 +170,16 @@ namespace KaynMod
             }
         }
 
-        private static Pawn FindCombatTarget(Pawn pawn)
+        private static Pawn FindCombatTarget(Pawn pawn, bool isMeleeMode)
         {
-            // 1. Priorizar objetivo actual del Job (ej. Search and Destroy o ataque directo)
+            // En modo a distancia priorizar al enemigo hostil más cercano (primera línea)
+            // para no intentar flanquear hacia uno de atrás y aterrizar delante de los primeros.
+            if (!isMeleeMode)
+            {
+                Pawn nearest = FindNearestHostileInRange(pawn, MaxAutoTeleportRange, false);
+                if (nearest != null) return nearest;
+            }
+
             if (pawn.CurJob != null)
             {
                 if (pawn.CurJob.targetA.Thing is Pawn jobTarget && IsValidHostileTarget(pawn, jobTarget))
@@ -169,13 +188,60 @@ namespace KaynMod
                 }
             }
 
-            // 2. Objetivo enemigo rastreado por mindState
             if (pawn.mindState?.enemyTarget is Pawn enemyTarget && IsValidHostileTarget(pawn, enemyTarget))
             {
                 return enemyTarget;
             }
 
             return null;
+        }
+
+        private static Pawn FindNearestHostileInRange(Pawn caster, float maxRange, bool requireNotStunned)
+        {
+            Map map = caster.Map;
+            Pawn best = null;
+            float bestDist = maxRange;
+
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!IsValidHostileTarget(caster, p)) continue;
+                if (requireNotStunned && p.stances?.stunner?.Stunned == true) continue;
+
+                float d = caster.Position.DistanceTo(p.Position);
+                if (d <= bestDist)
+                {
+                    bestDist = d;
+                    best = p;
+                }
+            }
+
+            return best;
+        }
+
+        private static List<Pawn> GetNearbyHostiles(Pawn caster, IntVec3 anchor, float maxDist)
+        {
+            var result = new List<Pawn>();
+            foreach (Pawn p in caster.Map.mapPawns.AllPawnsSpawned)
+            {
+                if (!IsValidHostileTarget(caster, p)) continue;
+                if (p.Position.DistanceTo(anchor) <= maxDist)
+                {
+                    result.Add(p);
+                }
+            }
+            return result;
+        }
+
+        private static float GetNearestHostileDistance(Pawn caster, IntVec3 cell)
+        {
+            float best = float.MaxValue;
+            foreach (Pawn p in caster.Map.mapPawns.AllPawnsSpawned)
+            {
+                if (!IsValidHostileTarget(caster, p)) continue;
+                float d = cell.DistanceTo(p.Position);
+                if (d < best) best = d;
+            }
+            return best;
         }
 
         private static bool IsValidHostileTarget(Pawn caster, Pawn target)
@@ -207,24 +273,47 @@ namespace KaynMod
             return bestCell;
         }
 
-        private static IntVec3 FindRangedVantageCell(Pawn caster, Pawn target, float weaponRange)
+        private static IntVec3 FindSafeRangedVantageCell(Pawn caster, Pawn target, float weaponRange)
         {
             Map map = caster.Map;
-            IntVec3 bestCell = IntVec3.Invalid;
-            float bestDistToCaster = float.MaxValue;
-            float desiredDist = Mathf.Max(8f, weaponRange * 0.72f);
+            float maxSearchRadius = Mathf.Min(Mathf.Max(weaponRange * 0.9f, 12f), 26f);
+            float maxValidTargetDist = weaponRange * 0.92f;
+            float minSafeClearance = Mathf.Min(RangedMinEnemyClearance, weaponRange * 0.55f);
 
-            foreach (IntVec3 c in GenRadial.RadialCellsAround(target.Position, Mathf.Min(desiredDist + 2f, 22f), false))
+            var nearbyHostiles = GetNearbyHostiles(caster, target.Position, maxSearchRadius + minSafeClearance + 6f);
+
+            IntVec3 bestCell = IntVec3.Invalid;
+            float bestScore = float.MinValue;
+
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(target.Position, maxSearchRadius, false))
             {
                 float distToTarget = c.DistanceTo(target.Position);
-                if (distToTarget < 8f || distToTarget > weaponRange * 0.9f) continue;
+                if (distToTarget < minSafeClearance || distToTarget > maxValidTargetDist) continue;
                 if (!IsSafeTeleportCell(c, map)) continue;
+
+                // Descartar cualquier celda demasiado cerca de OTROS enemigos (primera línea)
+                float nearestEnemy = float.MaxValue;
+                bool unsafeCell = false;
+                for (int i = 0; i < nearbyHostiles.Count; i++)
+                {
+                    float d = c.DistanceTo(nearbyHostiles[i].Position);
+                    if (d < minSafeClearance)
+                    {
+                        unsafeCell = true;
+                        break;
+                    }
+                    if (d < nearestEnemy) nearestEnemy = d;
+                }
+                if (unsafeCell) continue;
+
                 if (!GenSight.LineOfSight(c, target.Position, map, true)) continue;
 
-                float d = c.DistanceTo(caster.Position);
-                if (d < bestDistToCaster)
+                // Priorizar estar lejos del enemigo más cercano (sin rodear hacia atrás) y con poco desplazamiento
+                float distToCaster = c.DistanceTo(caster.Position);
+                float score = Mathf.Min(nearestEnemy, 20f) * 2.0f - distToCaster * 0.25f;
+                if (score > bestScore)
                 {
-                    bestDistToCaster = d;
+                    bestScore = score;
                     bestCell = c;
                 }
             }

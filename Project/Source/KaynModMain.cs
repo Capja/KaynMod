@@ -7,11 +7,11 @@ namespace KaynMod
     {
         public bool enableTransferEssence = false;
 
-        // Auto-combate (Opción 1): por defecto solo Paso Sombrío y Guadaña de Sombras (si no lleva otra arma melee)
+        // Auto-combate (Opción 1): por defecto Paso Sombrío, Guadaña de Sombras (sin otra arma) y Presión Mental
         public bool enableAutoCombat = true;
         public bool autoUseShadowStep = true;
         public bool autoUseShadowScythe = true;
-        public bool autoUseStun = false;
+        public bool autoUseStun = true;
         public bool autoUseSlumber = false;
         public bool autoUseFlame = false;
         public bool autoUseCataclysm = false;
@@ -24,7 +24,7 @@ namespace KaynMod
             Scribe_Values.Look(ref enableAutoCombat, "enableAutoCombat", true);
             Scribe_Values.Look(ref autoUseShadowStep, "autoUseShadowStep", true);
             Scribe_Values.Look(ref autoUseShadowScythe, "autoUseShadowScythe", true);
-            Scribe_Values.Look(ref autoUseStun, "autoUseStun", false);
+            Scribe_Values.Look(ref autoUseStun, "autoUseStun", true);
             Scribe_Values.Look(ref autoUseSlumber, "autoUseSlumber", false);
             Scribe_Values.Look(ref autoUseFlame, "autoUseFlame", false);
             Scribe_Values.Look(ref autoUseCataclysm, "autoUseCataclysm", false);
